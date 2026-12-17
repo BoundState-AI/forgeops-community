@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "build01-program-project-setup.spec.ts",
+    "controlled-source-helper.ts",
+    "retired-source-text-route.spec.ts",
+    "closeout-connected-lifecycle.spec.ts",
+    "t5b-empty-corpus-attestation.spec.ts",
+    "t5c-candidate-review-promotion.spec.ts"
+  ]
+}

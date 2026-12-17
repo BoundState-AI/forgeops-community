@@ -1,0 +1,35 @@
+# Copyright 2026 BoundState Inc. | SPDX-License-Identifier: Apache-2.0
+services:
+  postgres:
+    image: postgres:16.14-alpine3.24
+    restart: 'no'
+    ports:
+      - '127.0.0.1:55447:5432'
+    environment:
+      POSTGRES_DB: workshop
+      POSTGRES_USER: workshop
+      POSTGRES_PASSWORD: ${WORKSHOP_DB_KEY:?Run node tools/community.mjs first}
+    volumes:
+      - workshop:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U workshop -d workshop']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  storage:
+    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
+    profiles: ['storage']
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: workshop
+      MINIO_ROOT_PASSWORD: ${WORKSHOP_STORAGE_KEY:?Missing local storage credential}
+    ports:
+      - '127.0.0.1:59000:9000'
+      - '127.0.0.1:59001:9001'
+    volumes:
+      - storage:/data
+
+volumes:
+  workshop:
+  storage:

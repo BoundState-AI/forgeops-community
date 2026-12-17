@@ -1,0 +1,62 @@
+/* Copyright 2026 BoundState Inc. | SPDX-License-Identifier: Apache-2.0 */
+@import 'tailwindcss';
+
+:root {
+  --background: #07110f;
+  --surface: #0d1a17;
+  --surface-raised: #13241f;
+  --line: #294039;
+  --foreground: #edf4f0;
+  --muted: #9db0a8;
+  --accent: #d5ff5f;
+  --accent-soft: #26391d;
+  --warning: #ffcb68;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warning: var(--warning);
+  --font-sans: 'Aptos', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  min-width: 320px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 82% 10%, rgb(85 118 44 / 18%), transparent 28rem),
+    linear-gradient(180deg, #07110f 0%, #091512 100%);
+  color: var(--foreground);
+  font-family: 'Aptos', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: #08100e;
+}
+
+a {
+  color: inherit;
+}
+
+:root {
+  --font-barlow: 'Segoe UI', Arial, sans-serif;
+  --font-barlow-condensed: 'Arial Narrow', 'Segoe UI', sans-serif;
+}

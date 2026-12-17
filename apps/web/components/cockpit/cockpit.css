@@ -1,0 +1,534 @@
+/* Copyright 2026 BoundState Inc. | SPDX-License-Identifier: Apache-2.0 */
+@import '../tour/tour.css';
+
+.fo-cockpit {
+  /* --- ground + text ------------------------------------------------- */
+  --color-bg: #f2f2f3;
+  --color-surface: #e9e9ea;
+  --color-text: #1d1f20;
+  --color-divider: color-mix(in srgb, #1d1f20 16%, transparent);
+
+  /* --- chrome / neutral ramp ----------------------------------------- */
+  --color-neutral-100: #f5f5f8;
+  --color-neutral-200: #e7e7ea;
+  --color-neutral-300: #d4d4d7;
+  --color-neutral-400: #b7b7ba;
+  --color-neutral-500: #98989b;
+  --color-neutral-600: #7a7a7d;
+  --color-neutral-700: #5d5d60;
+  --color-neutral-800: #424244;
+  --color-neutral-900: #2b2b2d;
+
+  /* --- steel blue accent ramp ---------------------------------------- */
+  --color-accent: #5980a6;
+  --color-accent-100: #eef6ff;
+  --color-accent-200: #d6ebff;
+  --color-accent-300: #b5d9fd;
+  --color-accent-400: #94bce3;
+  --color-accent-500: #749dc4;
+  --color-accent-600: #597ea3;
+  --color-accent-700: #416180;
+  --color-accent-800: #2c455d;
+  --color-accent-900: #1d2d3d;
+
+  /* --- typography ----------------------------------------------------- */
+  /* Loaded and self-hosted by next/font in the root layout. The literal family
+     names stay in the stack so the tokens still resolve if a surface is rendered
+     outside that layout — a missing face degrades to the nearest narrow
+     grotesque rather than to the body font. */
+  --font-heading: var(--font-barlow-condensed), 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: var(--font-barlow), 'Barlow', system-ui, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+
+  /* --- state semantics (glyph + border + tint + text, never colour alone) */
+  --ok: #218557;
+  --ok-text: #1c6f4a;
+  --warn: #a86b00;
+  --warn-text: #8a5800;
+  --danger: #c23b3b;
+  --danger-text: #b02f2f;
+  --info: #416180;
+  --info-bg: #eef6ff;
+  --neutral: #5d5d60;
+
+  /* --- elevation (flat by default; reserved for overlays) ------------- */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2b2b2d 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2b2b2d 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2b2b2d 22%, transparent);
+
+  /* --- density: the "Comfortable" variant only adds vertical padding --- */
+  --row-pad-y: 6.5px;
+  --row-min-h: 30px;
+
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.fo-cockpit[data-density='comfortable'] {
+  --row-pad-y: 11px;
+  --row-min-h: 36px;
+}
+
+.fo-cockpit *,
+.fo-cockpit *::before,
+.fo-cockpit *::after {
+  box-sizing: border-box;
+  /* Shape: zero border-radius anywhere. The blueprint frame is the one device. */
+  border-radius: 0;
+}
+
+.fo-cockpit button {
+  font-family: inherit;
+}
+
+.fo-cockpit a {
+  color: var(--color-accent-700);
+}
+
+.fo-cockpit a:hover {
+  color: var(--color-accent-800);
+}
+
+.fo-cockpit :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/*
+ * Compatibility bridge for protected routes that predate the cockpit shell.
+ * These aliases let their existing Tailwind semantic classes consume the
+ * Industry palette. The route keeps all of its live behavior while its
+ * component structure is migrated incrementally; operators never fall into a
+ * second dark application simply by following the canonical navigation rail.
+ */
+.fo-legacy-surface {
+  --background: var(--color-bg);
+  --surface: var(--color-neutral-100);
+  --surface-raised: #fff;
+  --line: var(--color-neutral-300);
+  --foreground: var(--color-text);
+  --muted: var(--color-neutral-600);
+  --accent: var(--color-accent-700);
+  --accent-soft: var(--color-accent-200);
+  --warning: var(--warn);
+  --color-background: var(--color-bg);
+  --color-surface: var(--color-neutral-100);
+  --color-surface-raised: #fff;
+  --color-line: var(--color-neutral-300);
+  --color-foreground: var(--color-text);
+  --color-muted: var(--color-neutral-600);
+  --color-accent: var(--color-accent-700);
+  --color-accent-soft: var(--color-accent-200);
+  --color-warning: var(--warn);
+
+  min-height: 100%;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.fo-legacy-surface > main {
+  min-height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px;
+}
+
+.fo-cockpit ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.fo-cockpit ::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-300);
+  border: 3px solid var(--color-bg);
+}
+
+.fo-cockpit ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-400);
+}
+
+/* ===================================================================== */
+/* Shell grid — 34px logo strip + 22px banner + 47px header = 103px fixed */
+/* ===================================================================== */
+
+.fo-shell {
+  display: grid;
+  height: 100vh;
+  grid-template-rows: 34px 22px 47px minmax(140px, 1fr);
+  grid-template-columns: 228px minmax(140px, 1fr) 348px;
+  overflow: hidden;
+}
+
+.fo-shell > .fo-topstrip,
+.fo-shell > .fo-banner,
+.fo-shell > .fo-header {
+  grid-column: 1 / -1;
+}
+
+.fo-shell > .fo-rail {
+  grid-row: 4;
+  grid-column: 1;
+  min-height: 0;
+}
+
+.fo-shell > .fo-main {
+  grid-row: 4;
+  grid-column: 2;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.fo-shell > .fo-inspector {
+  display: flex;
+  grid-row: 4;
+  grid-column: 3;
+  min-height: 0;
+  min-width: 0;
+}
+
+.fo-shell[data-rail='min'] {
+  grid-template-columns: 54px minmax(140px, 1fr) 348px;
+}
+
+.fo-shell[data-inspector='off'] {
+  grid-template-columns: 228px minmax(140px, 1fr) 0;
+}
+
+.fo-shell[data-rail='min'][data-inspector='off'] {
+  grid-template-columns: 54px minmax(140px, 1fr) 0;
+}
+
+.fo-shell[data-inspector='off'] > .fo-inspector {
+  display: none;
+}
+
+.fo-menu-btn {
+  display: none !important;
+}
+
+/* ≤1160px — rail collapses to icons; Inspector becomes a fixed overlay,
+   defaulting to closed so it never covers content unrequested. */
+@media (max-width: 1160px) {
+  .fo-shell,
+  .fo-shell[data-rail='min'],
+  .fo-shell[data-inspector='off'],
+  .fo-shell[data-rail='min'][data-inspector='off'] {
+    grid-template-columns: 54px minmax(140px, 1fr) 0;
+  }
+
+  .fo-shell > .fo-inspector {
+    position: fixed;
+    right: 0;
+    top: 103px;
+    bottom: 0;
+    width: min(384px, 94vw);
+    box-shadow: var(--shadow-lg);
+    z-index: 40;
+    border-left: 1px solid var(--color-divider);
+    display: flex;
+  }
+
+  .fo-shell[data-inspector='off'] > .fo-inspector {
+    display: none;
+  }
+}
+
+/* ≤760px — rail becomes an off-canvas drawer; secondary header text hides. */
+@media (max-width: 760px) {
+  .fo-shell,
+  .fo-shell[data-rail='min'],
+  .fo-shell[data-inspector='off'],
+  .fo-shell[data-rail='min'][data-inspector='off'] {
+    grid-template-columns: 0 minmax(140px, 1fr) 0;
+  }
+
+  .fo-shell > .fo-rail {
+    position: fixed;
+    left: 0;
+    top: 103px;
+    bottom: 0;
+    width: min(302px, 88vw);
+    z-index: 50;
+    transform: translateX(-103%);
+    transition: transform 0.16s ease;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .fo-shell[data-mobile-nav='on'] > .fo-rail {
+    transform: none;
+  }
+
+  .fo-menu-btn {
+    display: inline-flex !important;
+  }
+
+  .fo-shell > .fo-inspector {
+    width: 100vw;
+    top: 103px;
+  }
+
+  .fo-hide-mobile {
+    display: none !important;
+  }
+}
+
+/* ===================================================================== */
+/* Blueprint frame — hairline border + 4 corner ticks. Emphasis only.     */
+/* ===================================================================== */
+
+.fo-blueprint {
+  position: relative;
+  border: 1px solid var(--color-divider);
+}
+
+.fo-blueprint > .fo-corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+}
+
+.fo-blueprint > .fo-corner::before,
+.fo-blueprint > .fo-corner::after {
+  content: '';
+  position: absolute;
+  background: var(--color-accent);
+}
+
+.fo-blueprint > .fo-corner::before {
+  left: 5px;
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.fo-blueprint > .fo-corner::after {
+  top: 5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.fo-blueprint > .fo-corner.tl {
+  top: -6px;
+  left: -6px;
+}
+
+.fo-blueprint > .fo-corner.tr {
+  top: -6px;
+  right: -6px;
+}
+
+.fo-blueprint > .fo-corner.bl {
+  bottom: -6px;
+  left: -6px;
+}
+
+.fo-blueprint > .fo-corner.br {
+  bottom: -6px;
+  right: -6px;
+}
+
+/* ===================================================================== */
+/* Buttons                                                               */
+/* ===================================================================== */
+
+.fo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--color-text);
+  padding: 0 12px;
+  height: 28px;
+}
+
+.fo-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fo-btn-primary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.fo-btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-600);
+}
+
+.fo-btn-primary:active:not(:disabled) {
+  background: var(--color-accent-700);
+}
+
+.fo-btn-secondary {
+  border-color: var(--color-divider);
+}
+
+.fo-btn-secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+
+.fo-btn-ghost {
+  color: var(--color-accent);
+  padding-inline: 4px;
+}
+
+.fo-btn-ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.fo-btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-color: var(--color-divider);
+}
+
+.fo-btn-icon:hover:not(:disabled) {
+  background: var(--color-accent-100);
+}
+
+/* ===================================================================== */
+/* Panels + dense tables                                                 */
+/* ===================================================================== */
+
+.fo-panel {
+  border: 1px solid var(--color-divider);
+  background: var(--color-bg);
+  min-width: 0;
+}
+
+.fo-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.fo-panel-title {
+  font: 600 10px var(--mono);
+  letter-spacing: 0.12em;
+}
+
+/* A dense table's header row and data rows share one grid-template-columns.
+   Free-text columns carry a minmax(140px,1fr) floor and the wrapper scrolls,
+   so width pressure produces a contained scrollbar — never one word per line. */
+.fo-table-wrap {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.fo-row {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent);
+  background: transparent;
+  padding: var(--row-pad-y) 12px;
+  min-height: var(--row-min-h);
+}
+
+button.fo-row {
+  cursor: pointer;
+}
+
+button.fo-row:hover {
+  background: var(--color-accent-100);
+}
+
+.fo-row-head {
+  font: 600 9px var(--mono);
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--color-text) 48%, transparent);
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--color-divider);
+  min-height: 0;
+}
+
+.fo-mono {
+  font-family: var(--mono);
+}
+
+.fo-muted {
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+
+.fo-h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+}
+
+.fo-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .mes6-workbench-grid,
+  .mes6-command-grid,
+  .mes6-two-col {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .mes6-form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .mes6-genealogy-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 4px !important;
+    padding: 6px 0;
+  }
+}
+
+/* ===================================================================== */
+/* Motion — functional only. Shimmer for loading, instant chip swaps.     */
+/* ===================================================================== */
+
+@keyframes fo-shimmer {
+  0% {
+    background-position: -420px 0;
+  }
+
+  100% {
+    background-position: 420px 0;
+  }
+}
+
+.fo-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-neutral-200) 25%,
+    var(--color-neutral-100) 37%,
+    var(--color-neutral-200) 63%
+  );
+  background-size: 420px 100%;
+  animation: fo-shimmer 1.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fo-cockpit *,
+  .fo-cockpit *::before,
+  .fo-cockpit *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

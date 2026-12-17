@@ -1,0 +1,32 @@
+{
+  "name": "@forgeops/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node tools/run-next.mjs dev --hostname 0.0.0.0 --port 3000",
+    "build": "node tools/run-next.mjs build",
+    "start": "node tools/run-next.mjs start",
+    "start:test": "node tools/run-next.mjs start --hostname 127.0.0.1 --port 3000",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@forgeops/shared": "workspace:*",
+    "next": "16.4.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "26.1.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "postcss": "8.5.23",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  },
+  "license": "Apache-2.0"
+}

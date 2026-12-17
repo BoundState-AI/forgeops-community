@@ -1,0 +1,12 @@
+
+.next
+apps/web/next-env.d.ts
+apps/api/generated
+coverage
+dist
+node_modules
+playwright-report
+test-results
+pnpm-lock.yaml
+.data
+.local

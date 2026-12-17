@@ -1,0 +1,50 @@
+packages:
+  - apps/*
+  - packages/*
+
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  sharp: false
+  unrs-resolver: true
+
+# Security pins for transitive deps we do not depend on directly, each held above
+# an advisory by a parent we cannot bump (postcss arrives via next, nanoid via
+# postcss). Note these are exact pins, so each one is a timer: a version that is
+# patched when written becomes the vulnerable version once the next CVE lands.
+# That is how `postcss: 8.5.22` -- added here as a fix -- became the finding that
+# failed CI on 2026-08-08. Three commits so far have been advisory chases
+# (774839b, 2733c21, 1fe7e31); expect a fourth. The blocking audit runs nightly
+# rather than on PRs so the next one lands as scheduled news, not as a surprise
+# block on whatever branch happened to be open that morning.
+overrides:
+  deepmerge-ts: 8.0.0
+  find-my-way: 9.7.0
+  'next>sharp': '-'
+  # Prisma 7.9.1 pins mysql2 3.15.3; 3.23.1 fixes both current advisories.
+  'prisma>mysql2': 3.23.1
+  '@nestjs/platform-express>multer': 2.5.0
+  body-parser@2: 2.4.0
+  cross-spawn@7: 7.1.2
+  effect@3: 3.22.6
+  proxy-addr: 2.0.8
+  semver@6: 6.3.2
+  semver@7: 7.8.6
+  glob@13: 14.0.9
+  minimatch@10: 11.0.13
+  vite@8: 8.1.7
+  terser@5: 5.51.4
+  zod@4: 4.6.7
+  source-map-js: 1.2.4
+  postcss: 8.5.23
+  qs: 6.16.3
+  shell-quote: 1.12.0
+  valibot: 1.4.2
+  brace-expansion: 5.1.4
+  fast-uri: 3.1.9
+  js-yaml: 4.3.2
+  nanoid: 3.3.18
+
+patchedDependencies:
+  minimatch@3.1.5: patches/minimatch@3.1.5.patch

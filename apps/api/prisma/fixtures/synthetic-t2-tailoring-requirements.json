@@ -1,0 +1,91 @@
+{
+  "rows": [
+    {
+      "sourceTag": "SYN-T2-001",
+      "verbatimText": "The synthetic bench demonstrator shall retain a dated calibration note before internal review.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "1.1",
+      "parentSourceTag": null,
+      "additional": {
+        "fixture": "synthetic-t2",
+        "kind": "calibration-note"
+      }
+    },
+    {
+      "sourceTag": "SYN-T2-002",
+      "verbatimText": "The synthetic bench demonstrator shall identify its fictional configuration at the internal review.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "1.2",
+      "parentSourceTag": null,
+      "additional": {
+        "fixture": "synthetic-t2",
+        "kind": "configuration-identity"
+      }
+    },
+    {
+      "sourceTag": "SYN-T2-003",
+      "verbatimText": "The synthetic bench demonstrator shall record an accountable reviewer for a simulated release.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "1.3",
+      "parentSourceTag": null,
+      "additional": {
+        "fixture": "synthetic-t2",
+        "kind": "review-accountability"
+      }
+    },
+    {
+      "sourceTag": "SYN-M2-3-001",
+      "verbatimText": "The synthetic internal review package shall include the following controlled items:",
+      "sourceModality": "shall",
+      "page": 2,
+      "section": "2",
+      "structuralKind": "CLAUSE",
+      "offsetStart": 200,
+      "offsetEnd": 281,
+      "lineStart": 20,
+      "lineEnd": 20,
+      "parentSourceTag": null,
+      "additional": {
+        "fixture": "synthetic-m2-3",
+        "kind": "compound-parent"
+      }
+    },
+    {
+      "sourceTag": "SYN-M2-3-001(a)",
+      "verbatimText": "a stable fictional configuration identifier; and",
+      "sourceModality": "shall",
+      "page": 2,
+      "section": "2(a)",
+      "structuralKind": "LIST_ITEM",
+      "offsetStart": 282,
+      "offsetEnd": 329,
+      "lineStart": 21,
+      "lineEnd": 21,
+      "parentSourceTag": "SYN-M2-3-001",
+      "additional": {
+        "fixture": "synthetic-m2-3",
+        "kind": "compound-child"
+      }
+    },
+    {
+      "sourceTag": "SYN-M2-3-001(b)",
+      "verbatimText": "an accountable simulated reviewer.",
+      "sourceModality": "shall",
+      "page": 2,
+      "section": "2(b)",
+      "structuralKind": "LIST_ITEM",
+      "offsetStart": 330,
+      "offsetEnd": 365,
+      "lineStart": 22,
+      "lineEnd": 22,
+      "parentSourceTag": "SYN-M2-3-001",
+      "additional": {
+        "fixture": "synthetic-m2-3",
+        "kind": "compound-child"
+      }
+    }
+  ]
+}

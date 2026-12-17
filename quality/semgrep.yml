@@ -1,0 +1,203 @@
+rules:
+  - id: forgeops-no-activity-event-mutation
+    message: ActivityEvent is append-only; update, upsert, and delete paths are prohibited.
+    severity: ERROR
+    languages: [typescript]
+    patterns:
+      - pattern-either:
+          - pattern: $DB.activityEvent.update(...)
+          - pattern: $DB.activityEvent.updateMany(...)
+          - pattern: $DB.activityEvent.updateManyAndReturn(...)
+          - pattern: $DB.activityEvent.upsert(...)
+          - pattern: $DB.activityEvent.delete(...)
+          - pattern: $DB.activityEvent.deleteMany(...)
+          - pattern: $DB["activityEvent"].$METHOD(...)
+
+  - id: forgeops-no-ai-execution-record-mutation
+    message: AIExecutionRecord is append-only; update, upsert, and delete paths are prohibited.
+    severity: ERROR
+    languages: [typescript]
+    patterns:
+      - pattern-either:
+          - pattern: $DB.aIExecutionRecord.update(...)
+          - pattern: $DB.aIExecutionRecord.updateMany(...)
+          - pattern: $DB.aIExecutionRecord.updateManyAndReturn(...)
+          - pattern: $DB.aIExecutionRecord.upsert(...)
+          - pattern: $DB.aIExecutionRecord.delete(...)
+          - pattern: $DB.aIExecutionRecord.deleteMany(...)
+          - pattern: $DB.aiExecutionRecord.update(...)
+          - pattern: $DB.aiExecutionRecord.updateMany(...)
+          - pattern: $DB.aiExecutionRecord.updateManyAndReturn(...)
+          - pattern: $DB.aiExecutionRecord.upsert(...)
+          - pattern: $DB.aiExecutionRecord.delete(...)
+          - pattern: $DB.aiExecutionRecord.deleteMany(...)
+          - pattern: $DB["aIExecutionRecord"].$METHOD(...)
+          - pattern: $DB["aiExecutionRecord"].$METHOD(...)
+
+  - id: forgeops-no-ai-execution-record-create-outside-ai-module
+    message: AIExecutionRecord writes are owned by the AI module gateway and store.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include:
+        - /apps/api/src/**
+      exclude:
+        - /apps/api/src/ai/**
+    pattern-either:
+      - pattern: $DB.aiExecutionRecord.create(...)
+      - pattern: $DB.aiExecutionRecord.createMany(...)
+      - pattern: $DB.aiExecutionRecord.createManyAndReturn(...)
+      - pattern: $DB.aIExecutionRecord.create(...)
+      - pattern: $DB.aIExecutionRecord.createMany(...)
+      - pattern: $DB.aIExecutionRecord.createManyAndReturn(...)
+
+  - id: forgeops-no-raw-ai-provider-import-outside-ai-module
+    message: Consequential providers may only be imported by the AI gateway/module.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include:
+        - /apps/api/src/**
+      exclude:
+        - /apps/api/src/ai/**
+        - /apps/api/src/**/*.spec.ts
+        - /apps/api/src/tailoring/tailoring-assistant.provider.ts
+        - /apps/api/src/tailoring/oracle-extraction.provider.ts
+    pattern-regex: >-
+      (?m)(?:from\s*|import\s*(?:\(\s*)?)['"][^'"]*(?:tailoring-assistant|oracle-extraction)\.provider['"]
+
+  - id: forgeops-no-work-item-write-outside-work-module
+    message: >-
+      Work items and their lifecycle tables are ★ objects. Every write goes
+      through the work module's store, which authorizes via the transition
+      contract and writes the ActivityEvent in the same transaction. A write
+      from another module would bypass §7.13 lifecycle semantics.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include:
+        - /apps/api/src/**
+      exclude:
+        - /apps/api/src/work/**
+    patterns:
+      - pattern-either:
+          - pattern: $DB.workItem.$METHOD(...)
+          - pattern: $DB.workItemParty.$METHOD(...)
+          - pattern: $DB.workItemTransition.$METHOD(...)
+          - pattern: $DB.workItemComment.$METHOD(...)
+          - pattern: $DB.workItemAttachment.$METHOD(...)
+          - pattern: $DB.workItemSequence.$METHOD(...)
+          - pattern: $DB["workItem"].$METHOD(...)
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: '^(?:create|createMany|createManyAndReturn|update|updateMany|updateManyAndReturn|upsert|delete|deleteMany)$'
+
+  - id: forgeops-no-raw-sql-append-only-mutation
+    message: >-
+      Raw SQL must not UPDATE, DELETE, or TRUNCATE append-only audit tables.
+      The database triggers reject it at runtime; application code may not
+      even attempt it. The integration suite proves the trigger from
+      test/integration, which is excluded here.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include:
+        - /apps/**
+        - /packages/**
+    pattern-regex: >-
+      (?is)(UPDATE|DELETE\s+FROM|TRUNCATE)\s+[^;'"`]*(activity_events|ai_execution_records)
+
+  - id: forgeops-generated-prisma-outside-database-module
+    message: >-
+      The generated Prisma client may only be imported by the database
+      infrastructure module and the prisma scripts directory; every other
+      module goes through PrismaService and its owning store.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include:
+        - /apps/api/src/**
+      exclude:
+        - /apps/api/src/infrastructure/database/**
+    pattern-regex: >-
+      (?m)(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|\brequire\s*\(\s*)['"][^'"]*generated/prisma[^'"]*['"]
+
+  - id: forgeops-no-storage-client-outside-owner
+    message: Storage clients may only be imported by their owning infrastructure module.
+    severity: ERROR
+    languages: [typescript]
+    pattern-either:
+      - pattern-regex: >-
+          (?m)(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|\brequire\s*\(\s*)['"]@aws-sdk/client-s3['"]
+      - pattern-regex: >-
+          (?m)(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|\brequire\s*\(\s*)['"]minio['"]
+    paths:
+      exclude:
+        - /apps/api/src/infrastructure/storage/**
+
+  - id: forgeops-no-prisma-import-in-web
+    message: The web application must not import Prisma or database adapters.
+    severity: ERROR
+    languages: [typescript]
+    pattern-either:
+      - pattern-regex: >-
+          (?m)(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|\brequire\s*\(\s*)['"]@prisma/client['"]
+      - pattern-regex: >-
+          (?m)(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|\brequire\s*\(\s*)['"]@prisma/adapter-pg['"]
+    paths:
+      include:
+        - /apps/web/**
+
+  - id: forgeops-no-raw-ai-retrieval-store-outside-ai-module
+    message: >-
+      M3.2 permission-aware retrieval internals are private to the AI module.
+      Feature modules must go through AiRetrievalService.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include:
+        - /apps/api/src/**
+      exclude:
+        - /apps/api/src/ai/**
+        - /apps/api/src/**/*.spec.ts
+    pattern-regex: >-
+      (?m)(?:from\s*|import\s*(?:\(\s*)?)['"][^'"]*ai/(?:ai-citation\.resolver|ai-retrieval\.store|prisma-ai-retrieval\.store|ai-retrieval\.ranker)['"]
+
+  - id: forgeops-no-ai-interaction-mutation
+    message: AI interaction runs, results, proposals, and rejections are append-only.
+    severity: ERROR
+    languages: [typescript]
+    pattern-either:
+      - pattern: $DB.aiInteractionRun.update(...)
+      - pattern: $DB.aiInteractionRun.updateMany(...)
+      - pattern: $DB.aiInteractionRun.upsert(...)
+      - pattern: $DB.aiInteractionRun.delete(...)
+      - pattern: $DB.aiInteractionRun.deleteMany(...)
+      - pattern: $DB.aiInteractionResult.update(...)
+      - pattern: $DB.aiInteractionResult.updateMany(...)
+      - pattern: $DB.aiInteractionResult.upsert(...)
+      - pattern: $DB.aiInteractionResult.delete(...)
+      - pattern: $DB.aiInteractionResult.deleteMany(...)
+      - pattern: $DB.aiDraftProposal.update(...)
+      - pattern: $DB.aiDraftProposal.updateMany(...)
+      - pattern: $DB.aiDraftProposal.upsert(...)
+      - pattern: $DB.aiDraftProposal.delete(...)
+      - pattern: $DB.aiDraftProposal.deleteMany(...)
+      - pattern: $DB.aiDraftProposalRejection.update(...)
+      - pattern: $DB.aiDraftProposalRejection.updateMany(...)
+      - pattern: $DB.aiDraftProposalRejection.upsert(...)
+      - pattern: $DB.aiDraftProposalRejection.delete(...)
+      - pattern: $DB.aiDraftProposalRejection.deleteMany(...)
+
+  - id: forgeops-no-raw-ai-interaction-internals-outside-ai-module
+    message: M3.3 AI interaction internals are private; use the public proposal validator port.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include:
+        - /apps/api/src/**
+      exclude:
+        - /apps/api/src/ai/**
+        - /apps/api/src/**/*.spec.ts
+    pattern-regex: >-
+      (?m)(?:from\s*|import\s*(?:\(\s*)?)['"][^'"]*ai/(?:ai-interaction\.store|prisma-ai-interaction\.store|ai-json|ai-citation\.resolver)['"]

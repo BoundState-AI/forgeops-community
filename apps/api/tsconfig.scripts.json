@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "../..",
+    // The seed creates work items through WorkService (D-0030), so this project
+    // pulls in the decorated Nest providers and has to read their decorators.
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true
+  },
+  "include": ["prisma/**/*.ts", "src/identity/credentials/password-hasher.ts"]
+}

@@ -1,0 +1,220 @@
+{
+  "rows": [
+    {
+      "sourceTag": "SYN-M25-001",
+      "verbatimText": "The synthetic pilot assembly shall record a complete verification chain for traceability demonstration.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "1.1",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "complete-chain" }
+    },
+    {
+      "sourceTag": "SYN-M25-002",
+      "verbatimText": "The synthetic pilot assembly shall identify an owner for every implementation action.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "1.2",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "missing-owner" }
+    },
+    {
+      "sourceTag": "SYN-M25-003",
+      "verbatimText": "The synthetic pilot assembly shall define a verification method for each applicable requirement.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "1.3",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "missing-method" }
+    },
+    {
+      "sourceTag": "SYN-M25-004",
+      "verbatimText": "The synthetic pilot assembly shall produce a recorded result for every verification method executed.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "1.4",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "missing-result" }
+    },
+    {
+      "sourceTag": "SYN-M25-005",
+      "verbatimText": "The synthetic pilot assembly shall retain verified evidence supporting every completed verification.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "1.5",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "missing-evidence" }
+    },
+    {
+      "sourceTag": "SYN-M25-006",
+      "verbatimText": "The synthetic pilot assembly shall not apply cosmetic finish requirements to internal test hardware.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "1.6",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "na-approved" }
+    },
+    {
+      "sourceTag": "SYN-M25-007",
+      "verbatimText": "The synthetic pilot shall maintain unique source tags across all imported revisions.",
+      "sourceModality": "shall",
+      "page": 2,
+      "section": "2.1",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-008",
+      "verbatimText": "The synthetic pilot shall log the identity of the person performing each assessment.",
+      "sourceModality": "shall",
+      "page": 2,
+      "section": "2.2",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-009",
+      "verbatimText": "The synthetic pilot shall preserve verbatim source wording without alteration.",
+      "sourceModality": "shall",
+      "page": 2,
+      "section": "2.3",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-010",
+      "verbatimText": "The synthetic pilot shall expose the current applicability state for every requirement.",
+      "sourceModality": "shall",
+      "page": 2,
+      "section": "2.4",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-011",
+      "verbatimText": "The synthetic pilot shall support linking decisions to affected work and documents.",
+      "sourceModality": "shall",
+      "page": 3,
+      "section": "3.1",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-012",
+      "verbatimText": "The synthetic pilot shall support linking risks to mitigation work items.",
+      "sourceModality": "shall",
+      "page": 3,
+      "section": "3.2",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-013",
+      "verbatimText": "The synthetic pilot shall derive traceability gaps only for applicable requirements.",
+      "sourceModality": "shall",
+      "page": 3,
+      "section": "3.3",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-014",
+      "verbatimText": "The synthetic pilot shall capture immutable traceability report snapshots.",
+      "sourceModality": "shall",
+      "page": 3,
+      "section": "3.4",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-015",
+      "verbatimText": "The synthetic pilot shall render CSV and XLSX artifacts with deterministic ordering.",
+      "sourceModality": "shall",
+      "page": 4,
+      "section": "4.1",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-016",
+      "verbatimText": "The synthetic pilot shall reject cross-tenant relationship pins.",
+      "sourceModality": "shall",
+      "page": 4,
+      "section": "4.2",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-017",
+      "verbatimText": "The synthetic pilot shall surface stale pin warnings when a target revision is not current.",
+      "sourceModality": "shall",
+      "page": 4,
+      "section": "4.3",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-018",
+      "verbatimText": "The synthetic pilot shall require a decision revision pin for AFFECTS links to decisions.",
+      "sourceModality": "shall",
+      "page": 4,
+      "section": "4.4",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-019",
+      "verbatimText": "The synthetic pilot shall require a risk revision pin for MITIGATES links to risks.",
+      "sourceModality": "shall",
+      "page": 5,
+      "section": "5.1",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-020",
+      "verbatimText": "The synthetic pilot shall record consulted participants distinctly from owner and authority.",
+      "sourceModality": "shall",
+      "page": 5,
+      "section": "5.2",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-021",
+      "verbatimText": "The synthetic pilot shall prevent update or delete on decision and risk revisions.",
+      "sourceModality": "shall",
+      "page": 5,
+      "section": "5.3",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-022",
+      "verbatimText": "The synthetic pilot shall compute risk score as likelihood times severity.",
+      "sourceModality": "shall",
+      "page": 5,
+      "section": "5.4",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-023",
+      "verbatimText": "The synthetic pilot shall expose gap counts grouped by MISSING_OWNER, MISSING_METHOD, MISSING_RESULT, and MISSING_EVIDENCE.",
+      "sourceModality": "shall",
+      "page": 6,
+      "section": "6.1",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    },
+    {
+      "sourceTag": "SYN-M25-024",
+      "verbatimText": "The synthetic pilot shall provide a two-minute path from matrix row to full trace view.",
+      "sourceModality": "shall",
+      "page": 6,
+      "section": "6.2",
+      "parentSourceTag": null,
+      "additional": { "pilot": "m25", "case": "filler" }
+    }
+  ]
+}

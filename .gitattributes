@@ -1,0 +1,9 @@
+
+# CI runs on ubuntu, but this repo is developed on Windows with
+# core.autocrlf=true. A shell script committed with CRLF fails on Linux with a
+# `\r: command not found` that points nowhere near the real problem, so pin the
+# line endings for anything the runner executes rather than relying on each
+# clone's config.
+* text=auto eol=lf
+*.sh text eol=lf
+apps/api/prisma/migrations/**/*.sql text eol=lf

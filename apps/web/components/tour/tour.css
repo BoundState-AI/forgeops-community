@@ -1,0 +1,513 @@
+/* Copyright 2026 BoundState Inc. | SPDX-License-Identifier: Apache-2.0 */
+.fo-cockpit .fo-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+  font-family: var(--font-body);
+}
+
+.fo-cockpit .fo-tour-spotlight {
+  position: fixed;
+  z-index: 1201;
+  border: 1px solid var(--color-accent-600);
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-accent-600) 12%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--color-accent-600) 12%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 12px 12px;
+  box-shadow: 0 0 0 9999px color-mix(in srgb, var(--color-neutral-900) 52%, transparent);
+  transition:
+    inset 160ms cubic-bezier(0.2, 0, 0, 1),
+    width 160ms cubic-bezier(0.2, 0, 0, 1),
+    height 160ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+
+.fo-cockpit .fo-tour-survey {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-accent-700);
+}
+
+.fo-cockpit .fo-tour-survey.tl {
+  top: -4px;
+  left: -4px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.fo-cockpit .fo-tour-survey.tr {
+  top: -4px;
+  right: -4px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.fo-cockpit .fo-tour-survey.bl {
+  bottom: -4px;
+  left: -4px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.fo-cockpit .fo-tour-survey.br {
+  right: -4px;
+  bottom: -4px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+.fo-cockpit .fo-tour-reticle {
+  position: fixed;
+  z-index: 1202;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  pointer-events: none;
+  transition:
+    left 320ms cubic-bezier(0.2, 0, 0, 1),
+    top 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.fo-cockpit .fo-tour-reticle-core {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 1px solid var(--color-accent-600);
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--color-bg);
+  pointer-events: none;
+  animation: fo-tour-reticle-contract 90ms 320ms ease-out both;
+}
+
+.fo-cockpit .fo-tour-reticle-core::before,
+.fo-cockpit .fo-tour-reticle-core::after {
+  position: absolute;
+  content: '';
+  background: var(--color-accent-600);
+  box-shadow: 0 0 0 1px var(--color-bg);
+}
+
+.fo-cockpit .fo-tour-reticle-core::before {
+  top: 8px;
+  left: -5px;
+  width: 26px;
+  height: 1px;
+}
+
+.fo-cockpit .fo-tour-reticle-core::after {
+  top: -5px;
+  left: 8px;
+  width: 1px;
+  height: 26px;
+}
+
+@keyframes fo-tour-reticle-contract {
+  from {
+    transform: scale(0.89);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.fo-cockpit .fo-tour-popup {
+  position: fixed;
+  top: var(--fo-tour-popup-top, 50%);
+  left: var(--fo-tour-popup-left, 50%);
+  z-index: 1203;
+  width: min(370px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  padding: 17px 18px 14px;
+  overflow: auto;
+  color: var(--color-text);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 23px,
+      color-mix(in srgb, var(--color-accent-400) 18%, transparent) 24px,
+      transparent 25px
+    ),
+    var(--color-neutral-100);
+  border: 1px solid var(--color-accent-600);
+  border-radius: 0;
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  animation: fo-tour-copy-in 120ms 320ms ease-out both;
+}
+
+.fo-cockpit .fo-tour-popup-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  color: var(--color-accent-700);
+  pointer-events: none;
+}
+
+.fo-cockpit .fo-tour-popup-corner.tl {
+  top: -4px;
+  left: -4px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.fo-cockpit .fo-tour-popup-corner.tr {
+  top: -4px;
+  right: -4px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.fo-cockpit .fo-tour-popup-corner.bl {
+  bottom: -4px;
+  left: -4px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.fo-cockpit .fo-tour-popup-corner.br {
+  right: -4px;
+  bottom: -4px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+.fo-cockpit .fo-tour-popup.is-centered {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.fo-cockpit .fo-tour-popup[data-phase='FAILED'] {
+  border-color: var(--danger);
+}
+
+@keyframes fo-tour-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fo-cockpit .fo-tour-popup.is-centered[data-phase='FAILED'],
+.fo-cockpit .fo-tour-popup.is-centered[data-phase='COMPLETE'],
+.fo-cockpit .fo-tour-popup.is-centered[data-phase='TAKE_CONTROL'] {
+  animation-name: fo-tour-centered-in;
+}
+
+@keyframes fo-tour-centered-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 5px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.fo-cockpit .fo-tour-kicker {
+  margin-bottom: 9px;
+  color: var(--color-accent-700);
+  font: 600 10px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fo-cockpit .fo-tour-popup[data-phase='FAILED'] .fo-tour-kicker {
+  color: var(--danger-text);
+}
+
+.fo-cockpit .fo-tour-popup h2,
+.fo-cockpit .fo-tour-dialog h2 {
+  margin: 0;
+  color: var(--color-text);
+  font: 600 18px/1.1 var(--font-heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fo-cockpit .fo-tour-popup p,
+.fo-cockpit .fo-tour-dialog-subtitle {
+  margin: 10px 0 0;
+  color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  font: 400 13px/1.55 var(--font-body);
+}
+
+.fo-cockpit .fo-tour-evidence,
+.fo-cockpit .fo-tour-inspection,
+.fo-cockpit .fo-tour-toast {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-divider);
+  color: var(--color-neutral-700);
+  font: 500 10.5px/1.45 var(--mono);
+}
+
+.fo-cockpit .fo-tour-inspection {
+  color: var(--warn-text);
+}
+
+.fo-cockpit .fo-tour-toast {
+  color: var(--color-accent-700);
+}
+
+.fo-cockpit .fo-tour-waiting-shimmer {
+  display: block;
+  width: 96px;
+  height: 10px;
+}
+
+.fo-cockpit .fo-tour-waiting-static {
+  display: none;
+}
+
+.fo-cockpit .fo-tour[data-phase='PAUSED'] .fo-tour-reticle,
+.fo-cockpit .fo-tour[data-phase='PAUSED'] .fo-tour-reticle-core,
+.fo-cockpit .fo-tour[data-phase='FAILED'] .fo-tour-reticle,
+.fo-cockpit .fo-tour[data-phase='FAILED'] .fo-tour-reticle-core {
+  animation-play-state: paused;
+  transition: none;
+}
+
+.fo-cockpit .fo-tour-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.fo-cockpit .fo-tour-controls .fo-btn {
+  min-height: 29px;
+  padding: 4px 8px;
+  font-size: 10.5px;
+}
+
+.fo-cockpit .fo-tour-shortcuts {
+  margin-top: 10px;
+  color: var(--color-neutral-600);
+  font: 500 9px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.fo-cockpit .fo-tour-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1210;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(15 24 31 / 68%);
+}
+
+.fo-cockpit .fo-tour-dialog {
+  width: min(620px, 100%);
+  max-height: min(720px, calc(100vh - 48px));
+  padding: 18px;
+  overflow: auto;
+  color: var(--color-text);
+  background: var(--color-neutral-100);
+  border: 1px solid var(--color-accent-600);
+  border-radius: 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.fo-cockpit .fo-tour-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.fo-cockpit .fo-tour-catalog,
+.fo-cockpit .fo-command-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.fo-cockpit .fo-tour-catalog-card,
+.fo-cockpit .fo-command-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 16px;
+  width: 100%;
+  padding: 11px 12px;
+  color: var(--color-text);
+  text-align: left;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.fo-cockpit .fo-tour-catalog-card:hover,
+.fo-cockpit .fo-command-item:hover {
+  color: var(--color-text);
+  border-color: var(--color-accent-600);
+  background: var(--color-accent-100);
+}
+
+.fo-cockpit .fo-tour-catalog-card span,
+.fo-cockpit .fo-command-item span {
+  font: 600 13px var(--font-heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fo-cockpit .fo-tour-catalog-card small,
+.fo-cockpit .fo-command-item small {
+  grid-column: 1;
+  color: var(--color-neutral-700);
+  font: 400 11px/1.4 var(--font-body);
+}
+
+.fo-cockpit .fo-tour-catalog-card b {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--color-accent-700);
+  font: 600 14px var(--mono);
+}
+
+.fo-cockpit .fo-command-list {
+  max-height: min(520px, 70vh);
+  overflow: auto;
+}
+
+.fo-cockpit .fo-tour-launch {
+  white-space: nowrap;
+}
+
+.fo-cockpit .fo-tour-more {
+  display: none;
+}
+
+.fo-cockpit .fo-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .fo-cockpit .fo-tour-popup,
+  .fo-cockpit .fo-tour-popup.is-centered {
+    top: auto;
+    right: 0;
+    bottom: max(0px, env(safe-area-inset-bottom));
+    left: 0;
+    width: 100%;
+    max-height: min(62vh, 520px);
+    transform: none;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    animation-name: fo-tour-mobile-in;
+  }
+
+  @keyframes fo-tour-mobile-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fo-cockpit .fo-tour-secondary-control {
+    display: none;
+  }
+
+  .fo-cockpit .fo-tour-more {
+    position: relative;
+    display: block;
+  }
+
+  .fo-cockpit .fo-tour-more > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .fo-cockpit .fo-tour-more > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .fo-cockpit .fo-tour-more-menu {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+    display: grid;
+    gap: 5px;
+    min-width: 130px;
+    padding: 7px;
+    background: var(--color-neutral-100);
+    border: 1px solid var(--color-accent-600);
+    box-shadow: var(--shadow-md);
+  }
+
+  .fo-cockpit .fo-tour-dialog-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .fo-cockpit .fo-tour-dialog {
+    width: 100%;
+    max-height: 78vh;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+  }
+
+  .fo-cockpit .fo-tour-launch {
+    padding-inline: 7px;
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fo-cockpit .fo-tour *,
+  .fo-cockpit .fo-tour *::before,
+  .fo-cockpit .fo-tour *::after,
+  .fo-cockpit .fo-tour-dialog-backdrop,
+  .fo-cockpit .fo-tour-dialog {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
+
+  .fo-cockpit .fo-tour-waiting-shimmer {
+    display: none;
+  }
+
+  .fo-cockpit .fo-tour-waiting-static {
+    display: inline;
+  }
+}

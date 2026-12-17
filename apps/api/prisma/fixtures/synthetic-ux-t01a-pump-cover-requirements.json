@@ -1,0 +1,17 @@
+{
+  "rows": [
+    {
+      "sourceTag": "SYN-UX-T01A-HN-001",
+      "verbatimText": "The synthetic industrial pump-cover unit shall retain its released work definition, measured process actuals, independent buyoffs, nonconformance disposition, and as-built evidence as one traceable record chain.",
+      "sourceModality": "shall",
+      "page": 1,
+      "section": "UX-T01A.1",
+      "parentSourceTag": null,
+      "additional": {
+        "fixture": "synthetic-ux-t01a",
+        "kind": "pump-cover-golden-thread",
+        "unitDisplayId": "UNIT-SYN-HN-0001"
+      }
+    }
+  ]
+}

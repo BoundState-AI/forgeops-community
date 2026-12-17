@@ -1,0 +1,54 @@
+
+# Dependencies
+node_modules/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+.next/
+apps/web/next-env.d.ts
+out/
+apps/api/generated/
+apps/api/src/generated/
+*.tsbuildinfo
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+artifacts/demo-capture/
+.stryker-tmp/
+.stryker-*/
+/reports/
+.data/
+
+# Local service data
+.local/
+
+# Terraform local state and plugins. Never commit apply artifacts.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+pnpm-debug.log*
